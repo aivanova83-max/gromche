@@ -24,6 +24,7 @@ import Songs75days from "./pages/Songs75days";
 import SongsAuthors from "./pages/SongsAuthors";
 import SongsTarusa from "./pages/SongsTarusa";
 import Songs1912 from "./pages/Songs1912";
+import SongsNewyear from "./pages/SongsNewyear";
 import DesignSystem from "./pages/DesignSystem";
 import NotFound from "./pages/NotFound";
 import { useYandexMetrika } from "@/hooks/useYandexMetrika";
@@ -74,6 +75,7 @@ const App = () => (
           <Route path="/songs/authors" element={<SongsAuthors />} />
           <Route path="/songs/tarusa" element={<SongsTarusa />} />
           <Route path="/19.12" element={<Songs1912 />} />
+          <Route path="/newyear" element={<SongsNewyear />} />
           <Route path="/design-system" element={<DesignSystem />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
