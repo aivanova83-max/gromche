@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ChevronRight, Mic } from "lucide-react";
-import { songsNY2027 } from "@/data/songsNY2027";
+import { songsNewyear } from "@/data/songsNewyear";
 import { TELEGRAM_CHANNEL } from "@/data/eventsLanding";
 import logoGromche from "@/assets/logo-gromche-horizontal.png";
 
@@ -15,8 +15,8 @@ const trackSongChange = (title: string) => {
 // заполняй только если Аня попросила пропустить конкретную песню в цепочке.
 const NEXT_SONG_OVERRIDES: Record<string, string | null> = {};
 
-const SongsNY2027 = () => {
-  const [selectedId, setSelectedId] = useState(songsNY2027[0].id);
+const SongsNewyear = () => {
+  const [selectedId, setSelectedId] = useState(songsNewyear[0].id);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [fontSize, setFontSize] = useState(17);
 
@@ -34,11 +34,11 @@ const SongsNY2027 = () => {
     setFontSize((s) => Math.min(32, Math.max(12, s + delta)));
   };
 
-  const selected = songsNY2027.find((s) => s.id === selectedId) ?? songsNY2027[0];
-  const selectedIndex = songsNY2027.findIndex((s) => s.id === selectedId);
-  const defaultNextId = songsNY2027[(selectedIndex + 1) % songsNY2027.length].id;
+  const selected = songsNewyear.find((s) => s.id === selectedId) ?? songsNewyear[0];
+  const selectedIndex = songsNewyear.findIndex((s) => s.id === selectedId);
+  const defaultNextId = songsNewyear[(selectedIndex + 1) % songsNewyear.length].id;
   const nextId = selectedId in NEXT_SONG_OVERRIDES ? NEXT_SONG_OVERRIDES[selectedId] : defaultNextId;
-  const nextSong = nextId ? songsNY2027.find((s) => s.id === nextId) : undefined;
+  const nextSong = nextId ? songsNewyear.find((s) => s.id === nextId) : undefined;
 
   const handleSelect = (id: string, title: string) => {
     setSelectedId(id);
@@ -63,7 +63,7 @@ const SongsNY2027 = () => {
             </a>
             <div className="w-px self-stretch bg-ochre/20" />
             <div className="flex flex-col">
-              <h1 className="font-serif text-base font-bold text-folk-dark leading-tight">Новый год 2027</h1>
+              <h1 className="font-serif text-base font-bold text-folk-dark leading-tight">Новогодние песни</h1>
               <p className="text-xs text-ochre leading-tight mt-0.5"></p>
             </div>
         </div>
@@ -126,7 +126,7 @@ const SongsNY2027 = () => {
             </button>
           </div>
           <nav className="flex-1 overflow-y-auto py-2">
-            {songsNY2027.map((song, i) => (
+            {songsNewyear.map((song, i) => (
               <button
                 key={song.id}
                 onClick={() => handleSelect(song.id, song.title)}
@@ -199,4 +199,4 @@ const SongsNY2027 = () => {
   );
 };
 
-export default SongsNY2027;
+export default SongsNewyear;

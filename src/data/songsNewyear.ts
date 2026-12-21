@@ -1,6 +1,6 @@
 import type { Song } from "@/data/songs";
 
-export const songsNY2027: Song[] = [
+export const songsNewyear: Song[] = [
   {
     id: "1",
     title: "Снег кружится",
